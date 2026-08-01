@@ -1,0 +1,284 @@
+.profile {
+  padding: var(--sp-5) var(--sp-4) var(--sp-6);
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+.profile-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--sp-6) var(--sp-4) var(--sp-5);
+  margin-bottom: var(--sp-4);
+  overflow: hidden;
+}
+
+.profile-header-glow {
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200%;
+  height: 200%;
+  background: var(--gradient-glow);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Telegram brand strip ────────────────────────────────────────── */
+.profile-brand-strip {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: var(--sp-4);
+  letter-spacing: 0.01em;
+}
+
+.profile-brand-strip svg {
+  color: var(--primary);
+  opacity: 0.9;
+}
+
+/* ── Avatar ──────────────────────────────────────────────────────── */
+.avatar-wrap {
+  position: relative;
+  z-index: 1;
+  margin-bottom: var(--sp-3);
+}
+
+.avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: white;
+  box-shadow: var(--shadow-glow);
+}
+
+.avatar-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow-glow);
+  border: 2px solid rgba(56, 189, 248, 0.3);
+}
+
+.avatar-verified {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 24px;
+  height: 24px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg-base);
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+
+.profile-name {
+  position: relative;
+  z-index: 1;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.profile-username {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.profile-role-badge {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-top: var(--sp-2);
+  letter-spacing: 0.01em;
+}
+
+.profile-lang {
+  position: relative;
+  z-index: 1;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: var(--sp-2);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Balance ─────────────────────────────────────────────────────── */
+.profile-balance {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.balance-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.balance-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.balance-amount {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--success);
+  letter-spacing: -0.02em;
+}
+
+.balance-icon {
+  color: var(--success);
+  opacity: 0.6;
+}
+
+/* ── Stats ────────────────────────────────────────────────────────── */
+.profile-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--sp-4) var(--sp-2);
+  border-radius: var(--radius-md);
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+/* ── Sign-in prompt ───────────────────────────────────────────────── */
+.profile-signin {
+  padding: var(--sp-4);
+  text-align: center;
+  margin-bottom: var(--sp-4);
+  border-radius: var(--radius-md);
+}
+
+.profile-signin p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ── Menu ─────────────────────────────────────────────────────────── */
+.profile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.menu-item:active {
+  transform: scale(0.98);
+}
+
+.menu-item:hover {
+  background: var(--bg-glass-hover);
+  border-color: var(--border-glass-hover);
+}
+
+.menu-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.menu-icon-blue { background: rgba(56, 189, 248, 0.12); color: var(--primary); }
+.menu-icon-cyan { background: rgba(34, 211, 238, 0.12); color: var(--accent); }
+.menu-icon-rose { background: rgba(244, 114, 182, 0.12); color: #f472b6; }
+.menu-icon-amber { background: rgba(251, 191, 36, 0.12); color: var(--warning); }
+.menu-icon-red { background: var(--error-soft); color: var(--error); }
+
+.menu-text {
+  flex: 1;
+}
+
+.menu-arrow {
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.menu-logout {
+  color: var(--error);
+}

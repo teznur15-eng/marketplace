@@ -1,0 +1,39 @@
+# ==============================================================================
+# Caddyfile - Wentric Code Marketplace (Production & HTTPS reverse proxy)
+# ==============================================================================
+
+# Asosiy domen yoki IP-manzil (.env dan $DOMAIN avtomatik olinadi)
+{$DOMAIN:localhost} {
+    # 1. Gzip va Zstd kompressiyani yoqish (kino bot va kod paketlarini tezroq yuklash)
+    encode gzip zstd
+
+    # 2. Xavfsizlik sarlavhalari (Security Headers)
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer-when-downgrade
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    }
+
+    # 3. Backend API va yuklangan ZIP/RAR fayllar protoksisi -> Express Server (Port 3000)
+    handle /api/* {
+        reverse_proxy localhost:3000 {
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+
+    # 4. Asosiy frontend dasturni porsiyalash (yoki dist/ papkadan statik fayllarni berish)
+    handle /* {
+        reverse_proxy localhost:3000
+    }
+
+    # Logging konfiguratsiyasi
+    log {
+        output file ./caddy-access.log {
+            roll_size 10MB
+            roll_keep 5
+        }
+    }
+}

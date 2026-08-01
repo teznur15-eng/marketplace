@@ -1,0 +1,6 @@
+{
+  "name": "Starter Canvas",
+  "description": "A clean starter canvas ready for your application idea.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
